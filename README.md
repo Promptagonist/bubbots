@@ -1,0 +1,433 @@
+# Bub Bots
+
+[Install on your computer](#install-on-your-computer) · [Download source ZIP](https://github.com/Promptagonist/bubbots/archive/refs/heads/main.zip) · [Releases](https://github.com/Promptagonist/bubbots/releases)
+
+[English](./README.md) | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md)
+
+[![GitHub stars](https://img.shields.io/github/stars/Promptagonist/bubbots?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/Promptagonist/bubbots/stargazers)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?labelColor=black&style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/RWwKa2Sn7h)
+[![Download on the App Store](https://img.shields.io/badge/App%20Store-Download%20for%20iPhone-black?labelColor=black&style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/bubbots/id6801531099)
+[![Get Android on Google Play](https://img.shields.io/badge/Google%20Play-Get%20the%20app-black?labelColor=black&style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.bubbots.app)
+
+![Bub Bots — AI teammates you actually own](./docs/readme-hero.png)
+
+Bub Bots is an open source, self-hosted alternative to Grok Bot.
+
+Persistent AI teammates with their own memory, routines, apps, and computer. Run it on your own
+machine, with your own model.
+
+Use it on the [web](https://app.bubbots.com), [desktop](#windows-desktop), [iPhone](https://apps.apple.com/app/bubbots/id6801531099), and
+[Android](https://play.google.com/store/apps/details?id=com.bubbots.app).
+
+It is also an alternative to Meta Muse, OpenAI Dots, Instinct, OpenClaw, Hermes Agent, and Claude
+Duet.
+
+Learn more at [bubbots.com](https://bubbots.com).
+
+## Features
+
+- Routines
+- Memory
+- Computer and browser use
+- Private or shared team computers
+- Sandboxes in Docker, the cloud, or on your own machine
+- Group chats
+- Delegation and subagents
+- Builds dashboards and docs you can share by link
+- Voice chat and calls
+- Any model, with your own keys
+- Thousands of app integrations, plus MCP
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Every bot gets a computer
+
+A browser, terminal, files, and a full desktop. Watch it work, take control to sign in, and hand it back.
+
+<img src="./docs/screenshots/readme/computer.png" alt="A bot's Team Computer with a browser open" width="100%">
+
+</td>
+<td width="50%" valign="top">
+
+### Bots that work together
+
+Put bots in a group and @mention them. They split the work, check each other, and report back.
+
+<img src="./docs/screenshots/readme/groups.png" alt="A group chat where three bots answer a request together" width="100%">
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Routines
+
+Run a bot on a schedule, from an email, or from a webhook, and see every run.
+
+<img src="./docs/screenshots/readme/routines.png" alt="An active weekday routine with its run history beside the bot's chat" width="100%">
+
+</td>
+<td width="50%" valign="top">
+
+### Pages
+
+Bots build live dashboards and documents you can open full screen, share, and ask about.
+
+<img src="./docs/screenshots/readme/pages.png" alt="A full-screen growth dashboard a bot built" width="100%">
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Connected apps
+
+Gmail, Slack, GitHub, Notion, Linear and thousands more, plus your own MCP servers and OpenAPI tools.
+
+<img src="./docs/screenshots/readme/integrations.png" alt="The integrations catalog" width="100%">
+
+</td>
+<td width="50%" valign="top">
+
+### On every device
+
+Web, desktop, iPhone, iPad, and Android, all talking to the same server.
+
+<img src="./docs/screenshots/readme/mobile.png" alt="The bot list and a chat on iPhone" width="100%">
+
+</td>
+</tr>
+</table>
+
+## Install on your computer
+
+### Windows desktop
+
+Install Docker Desktop, switch to Linux containers and start Docker. For a Windows x64
+source installer, run the setup executable from the release, then choose **This computer**.
+The installer includes the server and computer source. Docker builds them locally on first
+launch. Keep Docker running while it downloads public dependencies and builds the images.
+Subsequent launches reuse the images for that revision.
+
+To build the installer yourself from a clean Git clone on Windows, install Node.js 24.15+
+and pnpm 10.24, then run these commands at the repository root.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm --filter @bubbots/db generate
+pnpm --filter @bubbots/desktop pack:source
+```
+
+The installer is in `apps/desktop/out`. This local packaging command does not publish a release.
+
+### Run from source on Windows, macOS or Linux
+
+Download and extract the repository ZIP or clone it. Install Node.js 24.15+ and Docker
+with Compose v2. Start Docker with Linux containers. In the extracted folder, run
+
+```sh
+node scripts/local.mjs
+```
+
+Open [Bub Bots on this machine](http://127.0.0.1:3300), create your local account and
+connect a model. No GitHub login, preloaded Bub Bots image or host-side package install
+is required. The first build needs internet access and can take tens of minutes.
+The supervisor uses the Docker socket. Run this on a trusted machine.
+
+```sh
+node scripts/local.mjs status
+node scripts/local.mjs stop
+```
+
+Run `node scripts/local.mjs` again to start or upgrade from an updated checkout. It keeps
+the database and existing secrets. Protect `~/.bubbots/local.env` and back it up with the
+Docker volumes. To use another web port, set `BUBBOTS_WEB_PORT` before starting.
+The source command manages a separate project from the desktop app. Choose **Existing
+instance** and enter the displayed address to connect Electron to this installation.
+
+### Published images
+
+Use [the image-based installer](./docs/self-host.md#published-images-no-checkout) only
+when the matching app and computer tags are accessible to you. If the registry returns
+`denied`, use the source instructions above.
+
+## Run on a server
+
+Bots stay on when the backend runs on a server. Use the same installer on a VPS, then connect from
+the desktop app, the mobile app, or a browser.
+
+```bash
+bash install-images.sh --prepare-only
+# edit .env: SANDBOX_PROVIDER=boat (or e2b / daytona / createos) with its API key, BUBBOTS_HOST=your.domain
+bash install-images.sh
+```
+
+Put HTTPS in front of port 5173; [docs/self-host-production.md](./docs/self-host-production.md#public-single-vm-deployment)
+covers the Caddy setup and host hardening. In the desktop app choose **Existing instance** and enter
+the `https://` address.
+
+Or [deploy on Railway](https://railway.com/new/template/bubbots-template); see the [Railway setup guide](./infra/railway/README.md).
+
+## Local development (source checkout)
+
+You need Node.js 24.15.0 or newer in the 24.x line, or Node.js 26+; pnpm 10.24;
+and Docker. Node.js 25.x is not supported.
+
+```bash
+git clone https://github.com/Promptagonist/bubbots.git
+cd bubbots
+cp .env.example .env
+```
+
+Set `POSTGRES_PASSWORD` and `POSTGRES_APP_PASSWORD` to two values from `openssl rand -hex 16`,
+then put them in `DATABASE_MIGRATION_URL` and `DATABASE_URL`. The app connects as its own
+`bubbots_app` login, which row-level security applies to; migrations run as the owner
+([database roles](docs/self-host-configuration.md#database-roles)). Set `BETTER_AUTH_SECRET`, `ENCRYPTION_KEY`, and `SCREEN_PROXY_SECRET` to
+independent long random values. Docker sandboxes also need a dedicated
+`SANDBOX_SUPERVISOR_TOKEN`. You can also set `OPENROUTER_API_KEY`, or connect a supported
+model provider during onboarding.
+
+For host-side development with Docker Desktop, set `SANDBOX_CONTROL_VIA_LOOPBACK=true`
+in `.env`. The supervisor discovers Docker Desktop's user socket automatically;
+`DOCKER_HOST` or `DOCKER_SOCKET` can override it for another Docker runtime.
+
+Managed app catalogs are optional. Set `COMPOSIO_API_KEY` for Composio, or the
+`PIPEDREAM_CLIENT_ID`, `PIPEDREAM_CLIENT_SECRET`, and `PIPEDREAM_PROJECT_ID` trio for Pipedream
+Connect. Users can add an HTTPS MCP server or OpenAPI JSON document from **Integrations** without
+enabling either managed catalog. Local (stdio) MCP servers are off until you set
+`MCP_STDIO_ENABLED=true` and list their commands in `MCP_STDIO_ALLOWED_COMMANDS`; see
+[Tools and integrations](./docs/self-host-integrations.md). Connector credentials are encrypted on the server and are never
+returned by the API.
+
+Paid data services (map places, search results, work emails, profiles, SEO data) are optional too.
+Set `PAID_SERVICES_PROVIDER=treg` and `PAID_SERVICES_API_KEY` to an org-scoped
+[Treg](https://treg.to) token, and bots can find and call them on the deployment's account. When
+model credits are on, each call is charged to the organization's credits at the provider's cost
+plus 20%.
+
+```bash
+pnpm install
+pnpm sandbox:build
+pnpm dev
+```
+
+`pnpm dev` uses the Postgres in `DATABASE_URL` when it accepts a connection. Otherwise it starts a
+local `bubbots-dev-postgres` container with Docker, and every checkout reuses that one. Without
+Docker, it runs a local Postgres cluster with your installed Postgres (on `PATH` or from Homebrew)
+instead, also shared by every checkout. It applies
+migrations and generates the Prisma client before starting. A branch that adds migrations main
+doesn't have gets its own database on the same server, copied from the shared one when possible,
+so unmerged schema changes stay out of it. When the default ports are taken, for example by
+another git worktree, it moves to the next free block and prints the URL. Set `WEB_PORT` and
+`API_PORT` to choose ports yourself.
+
+To try a checkout from your phone or another computer, install [Tailscale](https://tailscale.com)
+on each device and set `BUBBOTS_DEV_TAILNET=1` in `.env`. `pnpm dev` then serves the web app over
+HTTPS at `https://<machine>.<tailnet>.ts.net:<web port>`, reachable only from devices on your
+tailnet, and stops serving it when you quit. Sign in at that URL on every device, including the
+one running it. The first run may ask you to turn on HTTPS certificates for your tailnet.
+
+To keep keys in a secrets manager instead of `.env`, set `BUBBOTS_DEV_RUN_WITH` to the command
+that runs another with your secrets added, for example `op run --env-file=dev.env --` or
+`infisical run --env=dev --projectId=<project> --`. `pnpm dev` then starts inside it, and the
+values it adds win over `.env`.
+
+To run Postgres from the Compose file instead, start it with the `postgres-host` overlay, which
+publishes loopback `127.0.0.1:5433`, and point `DATABASE_URL` and `DATABASE_MIGRATION_URL` at it:
+
+```bash
+docker compose --env-file .env \
+  -f infra/compose/docker-compose.yml \
+  -f infra/compose/docker-compose.postgres-host.yml \
+  up postgres -d
+```
+
+Use a URI-safe `POSTGRES_PASSWORD` (`openssl rand -hex 16`). An existing `pgdata` volume keeps the
+user, password, and database from first init, so keep those values in `.env`, or change them in
+place with `ALTER ROLE` / rename. Recreate the volume only after a backup (or when the data is
+disposable); `docker compose down -v` deletes all Postgres state.
+
+Open the printed URL ([http://127.0.0.1:5173](http://127.0.0.1:5173) by default), create an account, connect a model, and create
+your first bot.
+
+For deployment, provider selection, backups, and upgrades, see the
+[self-hosting guide](./docs/self-host.md), [production deployment](./docs/self-host-production.md),
+[backup and restore](./docs/self-host-backups.md), and [upgrading](./docs/self-host-upgrading.md).
+
+To use CreateOS, set `SANDBOX_PROVIDER=createos` and `CREATEOS_SANDBOX_API_KEY`.
+Optional `CREATEOS_SANDBOX_BASE_URL`, `CREATEOS_SANDBOX_SHAPE`, and
+`CREATEOS_SANDBOX_ROOTFS` default to `https://api.sb.createos.sh`, `s-2vcpu-2gb`,
+and `desktop:1`.
+
+To use Railway computers, set `SANDBOX_PROVIDER=railway`, `RAILWAY_API_TOKEN`
+and `RAILWAY_ENVIRONMENT_ID` on the API and worker. Choose the sandbox environment
+explicitly; Railway's automatic environment ID identifies the hosted app's environment.
+Use the narrowest Railway API token that works: prefer a project token if sufficient
+for sandbox operations and supported by the client's authentication. This provider
+currently uses bearer authentication, so use a team/workspace token rather than a
+personal account token.
+The live screen and desktop require `PRIVATE` networking so Railway's public domain
+can serve the screen. Computers use this mode and can reach other services in the
+same Railway project/environment, as well as the public internet. We recommend a
+dedicated Railway project (or at least a separate environment) for sandboxes,
+separate from the app and database. Recreate existing `ISOLATED` computers before use.
+The desktop is installed on first start. Stopping a computer saves its portable
+home and destroys the sandbox; the next start restores that home in a new sandbox.
+Railway sandbox usage is metered.
+New computers start in Railway's default region. Set `RAILWAY_SANDBOX_REGION` (for example
+`asia-southeast1-eqsg3a`) to keep them near the API; a running computer moves on its next start.
+Workspace exports reject files above 64 MiB without truncating them. Set `RAILWAY_MAX_WORKSPACE_FILE_BYTES` to change this limit.
+
+## Desktop and mobile
+
+The Electron and Expo apps are clients of the same Bub Bots API used by the web app.
+
+With the development stack running, launch Electron with:
+
+```bash
+pnpm --filter @bubbots/desktop dev
+```
+
+On first run the desktop app asks whether to run Bub Bots on this computer or connect to an existing
+server. **This computer** can run without Docker on Apple silicon Macs with macOS 26 or later
+when the build includes a server bundle. Fresh setups use this path: the app downloads the server
+and computer runtime as needed. Existing Docker setups are offered a move while Docker is running;
+choosing **Keep Docker** leaves them on Docker.
+
+Source installers build from bundled files. Other Docker builds use published images.
+For a running source installation choose **Existing instance** and enter the URL
+printed by the startup command. Public servers
+must use HTTPS; HTTP is accepted only for loopback and private LAN addresses (not link-local). The
+app verifies Bub Bots's health endpoint before saving, and later launches go straight to that
+instance. The Docker stack keeps running after the app quits; the Docker-free server stops with the app.
+**Quit and Stop Bots** in the application menu stops the managed stack and quits; switching to
+another server also stops it.
+
+On Linux the desktop app ships as an AppImage, which needs FUSE 2 (`libfuse.so.2`). Distributions
+that only include FUSE 3, such as Fedora Silverblue or Ubuntu 24.04, show
+`dlopen(): error loading libfuse.so.2`. Install the FUSE 2 library (`fuse-libs` on Fedora,
+`libfuse2t64` on Ubuntu 24.04, `libfuse2` on older Ubuntu and Debian), or run the AppImage without
+FUSE:
+
+```bash
+chmod +x Bub Bots-*.AppImage
+./Bub Bots-*.AppImage --appimage-extract-and-run
+```
+
+The Docker path of **This computer** looks for the `docker` CLI and does not detect Podman. To try another
+Docker-compatible CLI that supports the `compose` commands, set `BUBBOTS_DOCKER_BINARY` to its path
+before starting the app.
+
+Use **Change Bub Bots Server…** in the application menu to reconnect. Closing that window without
+saving returns to the previous instance. For development automation, set `BUBBOTS_WEB_URL` to point
+the shell somewhere else without changing the saved instance, or `BUBBOTS_FORCE_SETUP=1` to run
+setup again.
+
+Mobile build and release instructions live in [docs/mobile-release.md](./docs/mobile-release.md).
+
+## UI language
+
+The web (and Electron-hosted) UI supports English, Deutsch, 한국어, Türkçe, हिन्दी,
+Português (Brasil), 简体中文, 繁體中文, Español, Русский, Français, עברית, Nederlands, 日本語, Polski, and ไทย under
+**Settings → Language**. The Expo app ships the same 16 languages under
+**Account → Language**. A device language or
+`EXPO_PUBLIC_DEFAULT_UI_LOCALE` still selects the starting catalog before a saved choice.
+Native Electron setup and menus also support the web UI's languages, following the saved app
+choice or, on first launch, the system language. The marketing homepage (`apps/www`) offers
+15 languages through footer links, including `/zh/` and `/zh-tw/`; other marketing pages remain
+primarily English.
+
+## Development
+
+```text
+apps/       web, api, worker, desktop, mobile, and public website
+packages/   domain, contracts, persistence, adapters, UI, and test tooling
+infra/      local services and computer images
+docs/       architecture, operations, and release guides
+```
+
+Common checks:
+
+```bash
+pnpm lint
+pnpm check
+pnpm test
+pnpm test:integration
+pnpm test:e2e
+```
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for the development workflow and test matrix.
+
+## Documentation
+
+Chinese guides cover [self-hosting](./docs/zh-CN/self-host.md), [models](./docs/zh-CN/self-host-models.md),
+[backups](./docs/zh-CN/self-host-backups.md), [upgrading](./docs/zh-CN/self-host-upgrading.md), and
+[restricted networks](./docs/zh-CN/self-host-restricted-network.md).
+
+- [Self-hosting](./docs/self-host.md)
+- [Self-host configuration](./docs/self-host-configuration.md)
+- [Self-host secrets](./docs/self-host-secrets.md)
+- [Sign-in and accounts](./docs/self-host-accounts.md)
+- [Models](./docs/self-host-models.md)
+- [Tools and integrations](./docs/self-host-integrations.md)
+- [Computer providers](./docs/self-host-sandbox-providers.md)
+- [Docker computers](./docs/self-host-docker-computers.md)
+- [Kubernetes / k3s installation](./docs/self-host-kubernetes.md) ([한국어](./docs/ko-KR/self-host-kubernetes.md))
+- [Storage and encryption](./docs/self-host-storage.md)
+- [Production deployment](./docs/self-host-production.md)
+- [Backup and restore](./docs/self-host-backups.md)
+- [Upgrading](./docs/self-host-upgrading.md)
+- [Logs and monitoring](./docs/self-host-observability.md)
+- [Audit log](./docs/self-host-audit-log.md)
+- [Apps and clients](./docs/self-host-clients.md)
+- [Billing](./docs/self-host-billing.md)
+- [Computer runtime and isolation](./docs/computer-runtime.md)
+- [Desktop releases](./docs/desktop-release.md)
+- [Mobile releases](./docs/mobile-release.md)
+- [Performance testing](./docs/performance.md)
+- [Bots that manage bots](./docs/fleet-management.md)
+
+## How Bub Bots compares
+
+- [Grok Bot](https://bubbots.com/grok-bot-alternative/)
+- [Muse](https://bubbots.com/muse-alternative/)
+- [Dots](https://bubbots.com/dots-alternative/)
+- [Instinct](https://bubbots.com/instinct-alternative/)
+- [OpenClaw](https://bubbots.com/openclaw-alternative/)
+- [Hermes Agent](https://bubbots.com/hermes-alternative/)
+- [All comparisons](https://bubbots.com/alternatives/)
+
+## Thanks
+
+- [Inbox Zero](https://getinboxzero.com/?utm_source=github&utm_medium=referral&utm_campaign=bubbots_readme)
+- [PromptLayer](https://promptlayer.com/?utm_source=github&utm_medium=referral&utm_campaign=bubbots_readme)
+- [ConnectorMap](https://connectormap.luinbytes.dev/?utm_source=github&utm_medium=referral&utm_campaign=bubbots_readme)
+- [CodeRabbit](https://www.coderabbit.ai/?utm_source=github&utm_medium=referral&utm_campaign=bubbots_readme)
+- [Greptile](https://www.greptile.com/?utm_source=github&utm_medium=referral&utm_campaign=bubbots_readme)
+- [Snyk](https://snyk.io/?utm_source=github&utm_medium=referral&utm_campaign=bubbots_readme)
+- [Incredibuild](https://www.incredibuild.com/?utm_source=github&utm_medium=referral&utm_campaign=bubbots_readme)
+
+## Stack
+
+- TypeScript
+- React 19, Vite, and Tailwind CSS
+- Electron and Expo
+- Hono and oRPC
+- PostgreSQL and Prisma
+- Better Auth
+- Graphile Worker
+- Pi
+- Docker, E2B, Daytona, CreateOS, and Boat
+- Composio, Pipedream Connect, MCP, and OpenAPI integrations
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull
+request. For security vulnerabilities, follow [SECURITY.md](./SECURITY.md) instead of filing a public
+issue.
+
+Bub Bots is licensed under the [Apache License 2.0](./LICENSE).
+
+Questions and ideas are welcome in the [Bub Bots Discord community](https://discord.gg/RWwKa2Sn7h).

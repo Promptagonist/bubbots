@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerabilities
+    url: https://github.com/Promptagonist/bubbots/blob/main/SECURITY.md
+    about: Report security issues to security@bubbots.com — do not open a public issue.
+  - name: User support
+    url: mailto:support@bubbots.com
+    about: Questions about using Bub Bots or self-hosting help.
+  - name: Maintainer
+    url: mailto:elie@bubbots.com
+    about: Reach the maintainer directly.

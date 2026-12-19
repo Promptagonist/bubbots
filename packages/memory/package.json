@@ -1,0 +1,26 @@
+{
+  "name": "@bubbots/memory",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "development": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --root ../.. packages/memory/src"
+  },
+  "dependencies": {
+    "@bubbots/adapter-kit": "workspace:*",
+    "@bubbots/db": "workspace:*"
+  },
+  "devDependencies": {
+    "@bubbots/core": "workspace:*",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

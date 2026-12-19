@@ -1,0 +1,9 @@
+# Optional drop-in: /etc/systemd/system/bubbots-backup.service.d/alerts.conf
+[Unit]
+OnFailure=bubbots-backup-alert.service
+
+[Service]
+ExecStartPost=-/usr/local/sbin/bubbots-host-alert backup-failure ""
+ReadWritePaths=/var/lib/bubbots/alerts
+StateDirectory=bubbots/alerts
+StateDirectoryMode=0700

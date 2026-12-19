@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "BubBots usa el micrófono para el dictado y las llamadas de voz con tus bots.";
+"NSSpeechRecognitionUsageDescription" = "BubBots convierte lo que dices en texto para el dictado y las llamadas de voz con tus bots.";

@@ -1,0 +1,10 @@
+{
+  "platforms": ["android", "apple"],
+  "android": {
+    "modules": ["com.bubbots.notifications.BubBotsNotificationsModule"]
+  },
+  "apple": {
+    "modules": ["BubBotsNotificationsModule"],
+    "appDelegateSubscribers": ["BubBotsCallsSubscriber"]
+  }
+}

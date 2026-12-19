@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["BubBotsPdfViewModule"]
+  },
+  "android": {
+    "modules": ["com.bubbots.pdfview.BubBotsPdfViewModule"]
+  }
+}

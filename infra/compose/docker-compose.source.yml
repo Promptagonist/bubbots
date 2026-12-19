@@ -1,0 +1,11 @@
+# Build one app image for the web, API, worker, migration and supervisor services.
+# Use this overlay only for the build. The regular stack uses these same local tags.
+services:
+  api:
+    build:
+      context: ${BUBBOTS_BUILD_CONTEXT:?Set the source directory}
+      dockerfile: infra/compose/Dockerfile
+  computer:
+    build:
+      context: ${BUBBOTS_BUILD_CONTEXT:?Set the source directory}/infra/sandboxes/computer
+      dockerfile: Dockerfile
