@@ -1,7 +1,7 @@
 // Build a Windows installer with the exact committed sources for This computer.
 // Never package a developer's checkout, local configuration or dependency folders.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -51,14 +51,12 @@ try {
   execFileSync("tar", ["-xf", archive, "-C", source]);
   const marker = join(staging, "source-revision");
   writeFileSync(marker, revision);
-  const { build } = JSON.parse(readFileSync(join(desktop, "package.json"), "utf8"));
   await builder.build({
     projectDir: desktop,
     targets: builder.Platform.WINDOWS.createTarget("nsis", builder.Arch.x64),
     publish: "never",
     config: {
       extraResources: [
-        ...build.extraResources,
         { from: source, to: "stack/source" },
         { from: marker, to: "stack/source-revision" },
       ],
